@@ -12,7 +12,7 @@ public class ReadMQSC {
 		for(int i = 0; i < queue_managers.length; i++) {
 			File myObj = new File("C:\\Shared\\Career\\Software Engineering\\Projects\\mqed\\" + queue_managers[i][1] + ".mqsc");
 			String new_objects_string = "";
-			String[][] current_objects = selectSQL();
+			String[][] current_objects = selectSQL(queue_managers, i); // Get existing objects from db read
 		    try (Scanner myReader = new Scanner(myObj)) {
 		      while (myReader.hasNextLine()) {
 		        String data = myReader.nextLine();
@@ -25,7 +25,7 @@ public class ReadMQSC {
 		      System.out.println("An error occurred.");
 		      e.printStackTrace();
 		    }
-		    String[] new_objects = new_objects_string.split("\n");
+		    String[] new_objects = new_objects_string.split("\n"); // Get new objects from dmpcfg file read
 		    
 		    compareNewCurrent(new_objects, current_objects, queue_managers, i);
 		}
@@ -36,72 +36,110 @@ public class ReadMQSC {
 		for(int i = 0; i < splitted_lines.length; i++) {
 			if(splitted_lines[i].contains("QLOCAL")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return splitted_line_2[1] + "\n";
+				return "6," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("QALIAS")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "5," + splitted_line_2[1] + "\n";
 			}
 		}
 		return "";
 	}
 	
-	private static String[][] selectSQL() throws SQLException {
+	private static String[][] selectSQL(String[][] queue_managers, int queue_manager_index) throws SQLException {
 		ArrayList<String> queries = new ArrayList<String>();
-		queries.add("SELECT id FROM object");
-		queries.add("SELECT name FROM object");
-		queries.add("SELECT id FROM object ORDER BY id DESC LIMIT 1");
+		queries.add("SELECT object_id FROM object_queue_manager WHERE queue_manager_id = (SELECT id FROM queue_manager WHERE name = '" + queue_managers[queue_manager_index][1] + "')");
 		ArrayList<String> search_result = PostgresqlConnector.runSelectQueries(queries);
-		if(search_result.size() > 1) {
-			String[][] current_objects = new String[search_result.size()/2][2];
-			for(int i = 0; i < search_result.size()/2; i++) {
+		String[][] current_objects = new String[0][0];
+		if(search_result.size() > 0) {
+			current_objects = new String[search_result.size()][2];
+			for(int i = 0; i < search_result.size(); i++) {
 				current_objects[i][0] = search_result.get(i);
-				current_objects[i][1] = search_result.get(i+search_result.size()/2);
 			}
-			return current_objects;
+			
+			queries.clear();
+			for(int i = 0; i < current_objects.length; i++) {
+				queries.add("SELECT name FROM object WHERE id = " + current_objects[i][0]);
+			}
+			search_result = PostgresqlConnector.runSelectQueries(queries);
+			for(int i = 0; i < search_result.size(); i++) {
+				current_objects[i][1] = search_result.get(i);
+			}
 		}
 		
-		String[][] current_objects = new String[0][0];
 		return current_objects;
 	}
 	
 	private static void compareNewCurrent(String[] new_objects, String[][] current_objects, String[][] queue_managers, int queue_manager_index) throws SQLException {
-		int object_id = 1;
-		if(current_objects.length > 0) {
-			object_id = Integer.parseInt(current_objects[current_objects.length-1][0]);
-			object_id++;
-		}
 		ArrayList<String> queries = new ArrayList<String>();
-		
-		for(int i = 0; i < new_objects.length; i++) {
-			boolean exists = false;
-			for(int j = 0; j < current_objects.length; j++) {
-				if(new_objects[i].equals(current_objects[j][1])) {
-					exists = true;
-					break;
-				}
-			}
-			if(!exists) {
-				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects[i] + "')");
-				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + object_id + ", " + queue_managers[queue_manager_index][0] + ")");
-				queries.add("INSERT INTO \"object_application\" VALUES (" + object_id + ", " + "1" + ")");
-				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + "6" + ")");
-				object_id++;
-			}
-		}
-		
 		for(int i = 0; i < current_objects.length; i++) {
 			boolean exists = false;
 			for(int j = 0; j < new_objects.length; j++) {
-				if(current_objects[i][1].equals(new_objects[j])) {
+				if(current_objects[i][1].equals(new_objects[j].substring(2))) {
 					exists = true;
 					break;
 				}
 			}
 			if(!exists) {
-				queries.add("DELETE FROM object_queue_manager WHERE object_id = " + current_objects[i][0]);
-				queries.add("DELETE FROM object_application WHERE object_id = " + current_objects[i][0]);
-				queries.add("DELETE FROM object_object_type WHERE object_id = " + current_objects[i][0]);
-				queries.add("DELETE FROM object WHERE name =  '" + current_objects[i][1] + "'");
+				queries.add("DELETE FROM object_queue_manager WHERE object_id = " + current_objects[i][0] + " AND queue_manager_id = " + queue_managers[queue_manager_index][0]);
 			}
 		}
 		
 		PostgresqlConnector.runQueries(queries);
+		
+		int object_id = 1;
+		queries.clear();
+		queries.add("SELECT id FROM object ORDER BY id DESC LIMIT 1");
+		ArrayList<String> search_result = PostgresqlConnector.runSelectQueries(queries);
+		if(search_result.size() == 1) {
+			object_id = Integer.parseInt(search_result.get(0));
+			object_id++;
+		} // Get the new object id in sequence
+		
+		queries.clear();
+		ArrayList<String> new_objects_of_queue_manager = new ArrayList<String>();
+		for(int i = 0; i < new_objects.length; i++) {
+			boolean exists = false;
+			for(int j = 0; j < current_objects.length; j++) {
+				if(new_objects[i].substring(2).equals(current_objects[j][1])) {
+					exists = true;
+					break;
+				}
+			}
+			if(!exists) {
+				new_objects_of_queue_manager.add(new_objects[i]);
+				System.out.println("New object of queue manager: " + new_objects[i].substring(2));
+				queries.add("SELECT name FROM object WHERE name = '" + new_objects[i].substring(2) + "'");
+			}
+		}
+		
+		search_result = PostgresqlConnector.runSelectQueries(queries);
+		queries.clear();
+		for(int i = 0; i < new_objects_of_queue_manager.size(); i++) {
+			boolean exists = false;
+			for(int j = 0; j < search_result.size(); j++) {
+				if(new_objects_of_queue_manager.get(i).substring(2).equals(search_result.get(j))) {
+					exists = true;
+					break;
+				}
+			}
+			if(!exists) {
+				System.out.println("Does not exist in DB: " + new_objects_of_queue_manager.get(i).substring(2));
+				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects_of_queue_manager.get(i).substring(2) + "')");
+				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + object_id + ", " + queue_managers[queue_manager_index][0] + ")");
+				queries.add("INSERT INTO \"object_application\" VALUES (" + object_id + ", " + "1" + ")");
+				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + new_objects_of_queue_manager.get(i).substring(0,1) + ")");
+				object_id++;
+			} else {
+				System.out.println("Exists in DB: " + new_objects_of_queue_manager.get(i).substring(2));
+				int existing_object_id = 0;
+				ArrayList<String> id_query = new ArrayList<String>();
+				id_query.add("SELECT id FROM object WHERE name = '" + new_objects_of_queue_manager.get(i).substring(2) + "'");
+				ArrayList<String> id_query_result = PostgresqlConnector.runSelectQueries(id_query);
+				existing_object_id = Integer.parseInt(id_query_result.get(0));
+				System.out.println("Existing object ID: " + existing_object_id);
+				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + existing_object_id + ", " + queue_managers[queue_manager_index][0] + ")");
+			}
+		}
+		PostgresqlConnector.runQueries(queries); // Added new queues to DB
 	}
 }

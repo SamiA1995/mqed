@@ -43,8 +43,8 @@ public class PostgresqlConnector {
 	
 	public static void exampleSelectQueries() throws SQLException {
 		ArrayList<String> messages = new ArrayList();
-		messages.add("SELECT * FROM object WHERE name LIKE '%1'");
-		messages.add("SELECT * FROM object WHERE name LIKE '%3'");
+		messages.add("SELECT id FROM object");
+		messages.add("SELECT name FROM object");
 		ArrayList<String> messages_result = runSelectQueries(messages);
 		for(int i = 0; i < messages_result.size(); i++) {
 			System.out.println(messages_result.get(i));
