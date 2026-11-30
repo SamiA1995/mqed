@@ -25,7 +25,8 @@ public class ReadMQSC {
 		      System.out.println("An error occurred.");
 		      e.printStackTrace();
 		    }
-		    String[] new_objects = new_objects_string.split("\n"); // Get new objects from dmpcfg file read
+		    String[] unfiltered_new_objects = new_objects_string.split("\n"); // Get new objects from dmpcfg file read
+		    String[] new_objects = ObjectParser.filterNewObjects(unfiltered_new_objects);
 		    
 		    compareNewCurrent(new_objects, current_objects, queue_managers, i);
 		}
@@ -74,9 +75,11 @@ public class ReadMQSC {
 		for(int i = 0; i < current_objects.length; i++) {
 			boolean exists = false;
 			for(int j = 0; j < new_objects.length; j++) {
-				if(current_objects[i][1].equals(new_objects[j].substring(2))) {
-					exists = true;
-					break;
+				if(!new_objects[j].equals("")) {
+					if(current_objects[i][1].equals(new_objects[j].substring(2))) {
+						exists = true;
+						break;
+					}
 				}
 			}
 			if(!exists) {
@@ -100,15 +103,19 @@ public class ReadMQSC {
 		for(int i = 0; i < new_objects.length; i++) {
 			boolean exists = false;
 			for(int j = 0; j < current_objects.length; j++) {
-				if(new_objects[i].substring(2).equals(current_objects[j][1])) {
-					exists = true;
-					break;
+				if(!new_objects[i].equals("")) {
+					if(new_objects[i].substring(2).equals(current_objects[j][1])) {
+						exists = true;
+						break;
+					}
 				}
 			}
 			if(!exists) {
-				new_objects_of_queue_manager.add(new_objects[i]);
-				System.out.println("New object of queue manager: " + new_objects[i].substring(2));
-				queries.add("SELECT name FROM object WHERE name = '" + new_objects[i].substring(2) + "'");
+				if(!new_objects[i].equals("")) {
+					new_objects_of_queue_manager.add(new_objects[i]);
+					System.out.println("New object of queue manager: " + new_objects[i].substring(2));
+					queries.add("SELECT name FROM object WHERE name = '" + new_objects[i].substring(2) + "'");
+				}
 			}
 		}
 		
