@@ -35,12 +35,39 @@ public class ReadMQSC {
 	public static String parseMQSCLine(String line) {
 		String [] splitted_lines = line.split(" ");
 		for(int i = 0; i < splitted_lines.length; i++) {
-			if(splitted_lines[i].contains("QLOCAL")) {
+			if(splitted_lines[i].contains("CLUSRCVR")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "6," + splitted_line_2[1] + "\n";
+				return "1," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("CLUSSDR")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "2," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("LISTENER")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "3," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("NAMELIST")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "4," + splitted_line_2[1] + "\n";
 			} else if(splitted_lines[i].contains("QALIAS")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "5," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("QLOCAL")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "6," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("QREMOTE")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "7," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("RCVR")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "8," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("SDR")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "9," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("SVR")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "10," + splitted_line_2[1] + "\n";
+			} else if(splitted_lines[i].contains("SVRCONN")) {
+				String[] splitted_line_2 = splitted_lines[i].split("'");
+				return "11," + splitted_line_2[1] + "\n";
 			}
 		}
 		return "";
