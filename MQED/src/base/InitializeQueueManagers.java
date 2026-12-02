@@ -1,25 +1,18 @@
 package base;
 
+import java.sql.SQLException;
+import java.util.ArrayList;
+
 public class InitializeQueueManagers {
-	public static String[][] initializeQueueManagers() {
-		String[][] queue_managers = new String[2][2];
-		
-		queue_managers[0][0] = "1";
-		queue_managers[0][1] = "BT.QM1";
-		queue_managers[1][0] = "2";
-		queue_managers[1][1] = "BT.QM2";
-//		queue_managers[2][0] = "3";
-//		queue_managers[2][1] = "BT.QM3";
-//		queue_managers[3][0] = "4";
-//		queue_managers[3][1] = "BT.QM4";
-//		queue_managers[4][0] = "5";
-//		queue_managers[4][1] = "BT.QM5";
-//		queue_managers[5][0] = "6";
-//		queue_managers[5][1] = "BT.QM6";
-//		queue_managers[6][0] = "7";
-//		queue_managers[6][1] = "BT.QM7";
-//		queue_managers[7][0] = "8";
-//		queue_managers[7][1] = "BT.QM8";
+	public static String[][] initializeQueueManagers() throws SQLException {
+		String[][] queue_managers = new String[10][2];
+		ArrayList<String> queries = new ArrayList<String>();
+		queries.add("SELECT name FROM queue_manager");
+		ArrayList<String> search_result = PostgresqlConnector.runSelectQueries(queries);
+		for(int i = 0; i < search_result.size(); i++) {
+			queue_managers[i][0] = Integer.toString(i+1);
+			queue_managers[i][1] = search_result.get(i);
+		}
 		
 		return queue_managers;
 	}
