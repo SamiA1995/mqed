@@ -35,11 +35,11 @@ public class ReadMQSC {
 	public static String parseMQSCLine(String line) {
 		String [] splitted_lines = line.split("\n");
 		for(int i = 0; i < splitted_lines.length; i++) {
-			if(splitted_lines[i].contains("CLUSRCVR")) {
+			if(splitted_lines[i].contains("CHLTYPE(CLUSRCVR)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "1," + splitted_line_3[1] + "\n";
-			} else if(splitted_lines[i].contains("CLUSSDR")) {
+			} else if(splitted_lines[i].contains("CHLTYPE(CLUSSDR)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "2," + splitted_line_3[1] + "\n";
@@ -58,19 +58,19 @@ public class ReadMQSC {
 			} else if(splitted_lines[i].contains("QREMOTE")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "7," + splitted_line_2[1] + "\n";
-			} else if(splitted_lines[i].contains("RCVR")) {
+			} else if(splitted_lines[i].contains("CHLTYPE(RCVR)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "8," + splitted_line_3[1] + "\n";
-			} else if(splitted_lines[i].contains("SDR")) {
+			} else if(splitted_lines[i].contains("CHLTYPE(SDR)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "9," + splitted_line_3[1] + "\n";
-			} else if(splitted_lines[i].contains("SVR")) {
+			} else if(splitted_lines[i].contains("CHLTYPE(SVR)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "10," + splitted_line_3[1] + "\n";
-			} else if(splitted_lines[i].contains("SVRCONN")) {
+			} else if(splitted_lines[i].contains("CHLTYPE(SVRCONN)")) {
 				String[] splitted_line_2 = splitted_lines[i].split(" ");
 				String[] splitted_line_3 = splitted_line_2[1].split("'");
 				return "11," + splitted_line_3[1] + "\n";
