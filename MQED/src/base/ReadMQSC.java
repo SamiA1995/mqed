@@ -33,21 +33,23 @@ public class ReadMQSC {
 	}
 
 	public static String parseMQSCLine(String line) {
-		String [] splitted_lines = line.split(" ");
+		String [] splitted_lines = line.split("\n");
 		for(int i = 0; i < splitted_lines.length; i++) {
 			if(splitted_lines[i].contains("CLUSRCVR")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "1," + splitted_line_2[1] + "\n";
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "1," + splitted_line_3[1] + "\n";
 			} else if(splitted_lines[i].contains("CLUSSDR")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "2," + splitted_line_2[1] + "\n";
-			} else if(splitted_lines[i].contains("LISTENER")) {
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "2," + splitted_line_3[1] + "\n";
+			}/* else if(splitted_lines[i].contains("LISTENER")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "3," + splitted_line_2[1] + "\n";
 			} else if(splitted_lines[i].contains("NAMELIST")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "4," + splitted_line_2[1] + "\n";
-			} else if(splitted_lines[i].contains("QALIAS")) {
+			} */else if(splitted_lines[i].contains("QALIAS")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "5," + splitted_line_2[1] + "\n";
 			} else if(splitted_lines[i].contains("QLOCAL")) {
@@ -57,17 +59,21 @@ public class ReadMQSC {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "7," + splitted_line_2[1] + "\n";
 			} else if(splitted_lines[i].contains("RCVR")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "8," + splitted_line_2[1] + "\n";
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "8," + splitted_line_3[1] + "\n";
 			} else if(splitted_lines[i].contains("SDR")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "9," + splitted_line_2[1] + "\n";
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "9," + splitted_line_3[1] + "\n";
 			} else if(splitted_lines[i].contains("SVR")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "10," + splitted_line_2[1] + "\n";
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "10," + splitted_line_3[1] + "\n";
 			} else if(splitted_lines[i].contains("SVRCONN")) {
-				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "11," + splitted_line_2[1] + "\n";
+				String[] splitted_line_2 = splitted_lines[i].split(" ");
+				String[] splitted_line_3 = splitted_line_2[1].split("'");
+				return "11," + splitted_line_3[1] + "\n";
 			}
 		}
 		return "";
@@ -103,7 +109,8 @@ public class ReadMQSC {
 			boolean exists = false;
 			for(int j = 0; j < new_objects.length; j++) {
 				if(!new_objects[j].equals("")) {
-					if(current_objects[i][1].equals(new_objects[j].substring(2))) {
+					String[] new_objects_type = new_objects[j].split(",");
+					if(current_objects[i][1].equals(new_objects_type[1])) {
 						exists = true;
 						break;
 					}
@@ -131,7 +138,8 @@ public class ReadMQSC {
 			boolean exists = false;
 			for(int j = 0; j < current_objects.length; j++) {
 				if(!new_objects[i].equals("")) {
-					if(new_objects[i].substring(2).equals(current_objects[j][1])) {
+					String[] new_objects_type = new_objects[i].split(",");
+					if(new_objects_type[1].equals(current_objects[j][1])) {
 						exists = true;
 						break;
 					}
@@ -140,8 +148,9 @@ public class ReadMQSC {
 			if(!exists) {
 				if(!new_objects[i].equals("")) {
 					new_objects_of_queue_manager.add(new_objects[i]);
-					System.out.println("New object of queue manager: " + new_objects[i].substring(2));
-					queries.add("SELECT name FROM object WHERE name = '" + new_objects[i].substring(2) + "'");
+					String[] new_objects_type = new_objects[i].split(",");
+					System.out.println("New object of queue manager: " + new_objects_type[1]);
+					queries.add("SELECT name FROM object WHERE name = '" + new_objects_type[1] + "'");
 				}
 			}
 		}
@@ -151,23 +160,25 @@ public class ReadMQSC {
 		for(int i = 0; i < new_objects_of_queue_manager.size(); i++) {
 			boolean exists = false;
 			for(int j = 0; j < search_result.size(); j++) {
-				if(new_objects_of_queue_manager.get(i).substring(2).equals(search_result.get(j))) {
+				String[] new_objects_of_queue_manager_type = new_objects_of_queue_manager.get(i).split(",");
+				if(new_objects_of_queue_manager_type[1].equals(search_result.get(j))) {
 					exists = true;
 					break;
 				}
 			}
+			String[] new_objects_of_queue_manager_type = new_objects_of_queue_manager.get(i).split(",");
 			if(!exists) {
-				System.out.println("Does not exist in DB: " + new_objects_of_queue_manager.get(i).substring(2));
-				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects_of_queue_manager.get(i).substring(2) + "')");
+				System.out.println("Does not exist in DB: " + new_objects_of_queue_manager_type[1]);
+				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects_of_queue_manager_type[1] + "')");
 				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + object_id + ", " + queue_managers[queue_manager_index][0] + ")");
 				queries.add("INSERT INTO \"object_application\" VALUES (" + object_id + ", " + "1" + ")");
-				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + new_objects_of_queue_manager.get(i).substring(0,1) + ")");
+				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + new_objects_of_queue_manager_type[0] + ")");
 				object_id++;
 			} else {
-				System.out.println("Exists in DB: " + new_objects_of_queue_manager.get(i).substring(2));
+				System.out.println("Exists in DB: " + new_objects_of_queue_manager_type[1]);
 				int existing_object_id = 0;
 				ArrayList<String> id_query = new ArrayList<String>();
-				id_query.add("SELECT id FROM object WHERE name = '" + new_objects_of_queue_manager.get(i).substring(2) + "'");
+				id_query.add("SELECT id FROM object WHERE name = '" + new_objects_of_queue_manager_type[1] + "'");
 				ArrayList<String> id_query_result = PostgresqlConnector.runSelectQueries(id_query);
 				existing_object_id = Integer.parseInt(id_query_result.get(0));
 				System.out.println("Existing object ID: " + existing_object_id);

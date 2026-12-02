@@ -1,5 +1,4 @@
 By Friday:
-Plus SVRCONN, CLUSRCVR, and CLUSSDR object types
 Load all TEST objects
 
 By Wednesday
@@ -7,10 +6,12 @@ Make better UI
 Make search faster - with views hopefully
 Sort results better, such as alphabetically
 Make presentation
+Add MQ stats search
 
 Eventually:
-Add all other links, columnsm and data such as Miami, Cluster, etc.
+Add all other links, columns, and data such as Miami, Cluster, etc.
 Load all PDN
 Add all other objects types
 Add all other MQED features such as host search, cluster search
 Add auto prompting in search
+Search sanity, such as cleaning spaces, etc.
