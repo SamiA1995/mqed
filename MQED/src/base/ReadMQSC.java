@@ -171,7 +171,30 @@ public class ReadMQSC {
 				System.out.println("Does not exist in DB: " + new_objects_of_queue_manager_type[1]);
 				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects_of_queue_manager_type[1] + "')");
 				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + object_id + ", " + queue_managers[queue_manager_index][0] + ")");
-				queries.add("INSERT INTO \"object_application\" VALUES (" + object_id + ", " + "1" + ")");
+				
+				String component_name = "";
+				String[] splitted_object_name = new_objects_of_queue_manager_type[1].split("\\.");
+				if(splitted_object_name.length > 2) {
+					if(splitted_object_name[1].equals("AL") || splitted_object_name[1].equals("QL")) {
+						component_name = splitted_object_name[2];
+					}
+				}
+				if(splitted_object_name.length > 4) {
+					if(splitted_object_name[1].equals("CL")) {
+						component_name = splitted_object_name[3];
+					}
+				}
+				ArrayList<String> query = new ArrayList<String>();
+				query.add("SELECT id FROM application WHERE component_name = '" + component_name + "'");
+				ArrayList<String> query_result = PostgresqlConnector.runSelectQueries(query);
+				String component_id;
+				if(query_result.size() == 1) {
+					component_id = query_result.get(0);
+				} else {
+					component_id = "128";
+				}
+				queries.add("INSERT INTO \"object_application\" VALUES (" + object_id + ", " + component_id + ")");
+				
 				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + new_objects_of_queue_manager_type[0] + ")");
 				object_id++;
 			} else {
