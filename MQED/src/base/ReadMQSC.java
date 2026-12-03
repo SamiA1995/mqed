@@ -178,6 +178,9 @@ public class ReadMQSC {
 					if(splitted_object_name[1].equals("AL") || splitted_object_name[1].equals("QL")) {
 						component_name = splitted_object_name[2];
 					}
+					if(splitted_object_name[1].equals("SVRCONN")) {
+						component_name = splitted_object_name[0];
+					}
 				}
 				if(splitted_object_name.length > 4) {
 					if(splitted_object_name[1].equals("CL")) {

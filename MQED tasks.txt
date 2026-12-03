@@ -1,9 +1,7 @@
-Make search faster - with views hopefully
 Make better UI
 Make presentation - with comparisons to MQED
 Make ER diagram
 Load all PDN
-Add application, app id and component names
 Add MQ stats search
 Make MQED home page with placeholder features
 
@@ -19,3 +17,5 @@ Add auto prompting in search
 Search sanity, such as cleaning spaces, etc.
 More advanced search functions such as time stamps and joins etc, AI search etc.
 Database replication
+Downloading results as CSV
+Save search for repeated queries
