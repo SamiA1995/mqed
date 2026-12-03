@@ -36,12 +36,10 @@ public class PostgresqlConnector {
 		Statement st = conn.createStatement();
 		for(int i = 0; i < queries.size(); i++) {
 			ResultSet rs = st.executeQuery(queries.get(i));
-			String result = "";
 			while(rs.next()) {
-				String result_1 = rs.getString(1);
-				String result_2 = rs.getString(2);
-				String result_3 = rs.getString(3);
-				System.out.println(result_1 + "\t" + result_2 + "\t" + result_3);
+				String result = "";
+				result += rs.getString(1) + "," + rs.getString(2) + "," + rs.getString(3) + "," + rs.getString(4) + "," + rs.getString(5) + "," + rs.getString(6) + "," + rs.getString(7)
+				 + "," + rs.getString(8) + "," + rs.getString(9);
 				result_list.add(result);
 			}
 			rs.close();
@@ -78,7 +76,7 @@ public class PostgresqlConnector {
 	
 	public static void exampleObjectSearchSelectQueries() throws SQLException {
 		ArrayList<String> messages = new ArrayList();
-		messages.add("SELECT * FROM object_search_view");
+		messages.add("SELECT * FROM object_search");
 		ArrayList<String> messages_result = runObjectSearchSelectQueries(messages);
 	}
 }
