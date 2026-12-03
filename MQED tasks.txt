@@ -1,17 +1,21 @@
-By Friday:
-Load all TEST objects
-
-By Wednesday
-Make better UI
 Make search faster - with views hopefully
-Sort results better, such as alphabetically
-Make presentation
+Make better UI
+Make presentation - with comparisons to MQED
+Make ER diagram
+Load all PDN
+Add application, app id and component names
 Add MQ stats search
+Make MQED home page with placeholder features
+
+---
 
 Eventually:
+
+Sort results better, such as alphabetically, ascending, descending
 Add all other links, columns, and data such as Miami, Cluster, etc.
-Load all PDN
 Add all other objects types
 Add all other MQED features such as host search, cluster search
 Add auto prompting in search
 Search sanity, such as cleaning spaces, etc.
+More advanced search functions such as time stamps and joins etc, AI search etc.
+Database replication
