@@ -292,6 +292,8 @@ CREATE TABLE "host" (id int PRIMARY KEY, name varchar(48));
 
 ALTER TABLE "host" ADD UNIQUE (name);
 
+ALTER TABLE "host" ADD ip_address VARCHAR(24);
+
 INSERT INTO "host" VALUES (1, 'bld02752001');
 INSERT INTO "host" VALUES (2, 'bld02752002');
 INSERT INTO "host" VALUES (3, 'bld02752003');
@@ -579,6 +581,24 @@ INSERT INTO "object_type" VALUES (11, 'SVRCONN');
 SELECT name FROM queue_manager WHERE id = (
 SELECT queue_manager_id FROM queue_queue_manager WHERE queue_id = (
 SELECT id from queue WHERE name = 'BT.DEV.QUEUE.1');
+
+---
+
+host_queue_manager_count
+host_id
+queue_manager_count
+
+CREATE TABLE "host_queue_manager_count" (host_id int PRIMARY KEY, queue_manager_count int);
+INSERT INTO "host_queue_manager_count" SELECT host_id, COUNT(*) AS queue_manager_count FROM queue_manager_host GROUP BY host_id;
+
+---
+
+host_queue_local_count
+host_id
+queue_local_count
+
+CREATE TABLE "host_queue_local_count" (host_id int PRIMARY KEY, queue_local_count int);
+INSERT INTO "host_queue_local_count" SELECT host_id, COUNT(*) AS queue_local_count FROM queue_manager_host GROUP BY host_id;
 
 =
 
