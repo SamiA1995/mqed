@@ -1,24 +1,15 @@
-Host search
-Queue manager search
-Application search
-Make presentation - with comparisons to MQED
-Make ER diagram
+1. Add Miami links for queue manager and object.
+2. Add all other objects types such as listener, namelist, etc.
+3. Add target column
+4. Add application search
+5. Downloading results as CSV
 
-Bonus:
-Downloading results as CSV
-Super fast object search
-Add MQ stats search
+6. Search sanity, such as cleaning spaces, etc.
+7. Correcting object mapping
 
----
+8. Deploy frontend to server
+9. Install and connect postgres
+10. Install and run java application
+11. Load all MQED data to database
 
-Eventually:
-
-Sort results better, such as alphabetically, ascending, descending
-Add all other links, columns, and data such as Miami, Cluster, etc.
-Add all other objects types such as listener, namelist, etc, cluster information etc.
-Add all other MQED features such as host search, cluster search
-Add auto prompting in search
-Search sanity, such as cleaning spaces, etc.
-More advanced search functions such as time stamps and joins etc, AI search etc.
-Database replication
-Save search for repeated queries
+12. Bundle in MQ stats

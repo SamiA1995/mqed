@@ -58,6 +58,16 @@ INSERT INTO "object" VALUES (49, 'BT.DEV.QUEUE.49');
 
 ---
 
+target
+object_id	
+target_id
+
+CREATE TABLE "target" (object_id int PRIMARY KEY, target_id int);
+
+INSERT INTO "target" VALUES (1, 1);
+
+---
+
 object_queue_manager
 object_id
 queue_manager_id

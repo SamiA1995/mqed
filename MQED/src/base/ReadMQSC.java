@@ -26,7 +26,12 @@ public class ReadMQSC {
 		      e.printStackTrace();
 		    }
 		    String[] unfiltered_new_objects = new_objects_string.split("\n"); // Get new objects from dmpcfg file read
-		    String[] new_objects = ObjectParser.filterNewObjects(unfiltered_new_objects);
+		    String[] new_objects = UnfilteredObjectDuplicateRemoval.filterNewObjects(unfiltered_new_objects); // Ensure no duplicates
+		    for(int j = 0; j < new_objects.length; j++) {
+		    	if(new_objects[j].contains("5,")) {
+		    		System.out.println(new_objects[j]);
+		    	}
+		    }
 		    
 		    compareNewCurrent(new_objects, current_objects, queue_managers, i);
 		}
@@ -51,7 +56,7 @@ public class ReadMQSC {
 				return "4," + splitted_line_2[1] + "\n";
 			} */else if(splitted_lines[i].contains("QALIAS")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "5," + splitted_line_2[1] + "\n";
+				return "5," + splitted_line_2[1] + "$" + splitted_line_2[3] + "\n";
 			} else if(splitted_lines[i].contains("QLOCAL")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				return "6," + splitted_line_2[1] + "\n";
@@ -149,7 +154,7 @@ public class ReadMQSC {
 				if(!new_objects[i].equals("")) {
 					new_objects_of_queue_manager.add(new_objects[i]);
 					String[] new_objects_type = new_objects[i].split(",");
-					System.out.println("New object of queue manager: " + new_objects_type[1]);
+					//System.out.println("New object of queue manager: " + new_objects_type[1]);
 					queries.add("SELECT name FROM object WHERE name = '" + new_objects_type[1] + "'");
 				}
 			}
@@ -168,7 +173,7 @@ public class ReadMQSC {
 			}
 			String[] new_objects_of_queue_manager_type = new_objects_of_queue_manager.get(i).split(",");
 			if(!exists) {
-				System.out.println("Does not exist in DB: " + new_objects_of_queue_manager_type[1]);
+				//System.out.println("Does not exist in DB: " + new_objects_of_queue_manager_type[1]);
 				queries.add("INSERT INTO \"object\" VALUES (" + object_id + ", '" + new_objects_of_queue_manager_type[1] + "')");
 				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + object_id + ", " + queue_managers[queue_manager_index][0] + ")");
 				
@@ -201,13 +206,13 @@ public class ReadMQSC {
 				queries.add("INSERT INTO \"object_object_type\" VALUES (" + object_id + ", " + new_objects_of_queue_manager_type[0] + ")");
 				object_id++;
 			} else {
-				System.out.println("Exists in DB: " + new_objects_of_queue_manager_type[1]);
+				//System.out.println("Exists in DB: " + new_objects_of_queue_manager_type[1]);
 				int existing_object_id = 0;
 				ArrayList<String> id_query = new ArrayList<String>();
 				id_query.add("SELECT id FROM object WHERE name = '" + new_objects_of_queue_manager_type[1] + "'");
 				ArrayList<String> id_query_result = PostgresqlConnector.runSelectQueries(id_query);
 				existing_object_id = Integer.parseInt(id_query_result.get(0));
-				System.out.println("Existing object ID: " + existing_object_id);
+				//System.out.println("Existing object ID: " + existing_object_id);
 				queries.add("INSERT INTO \"object_queue_manager\" VALUES (" + existing_object_id + ", " + queue_managers[queue_manager_index][0] + ")");
 			}
 		}

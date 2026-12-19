@@ -1,6 +1,6 @@
 package base;
 
-public class ObjectParser { 
+public class UnfilteredObjectDuplicateRemoval { 
 	public static String[] filterNewObjects(String[] new_objects) {
 		for(int i = 0; i < new_objects.length; i++) {
 			for(int j = i+1; j < new_objects.length; j++) {
