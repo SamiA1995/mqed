@@ -415,7 +415,7 @@ id
 name
 app_id
 
-CREATE TABLE "application" (id int PRIMARY KEY, name varchar(24), app_id varchar(24), component_name varchar(24));
+CREATE TABLE "application" (id int PRIMARY KEY, name varchar(24), app_id varchar(24), component_name varchar(24), line_of_business varchar(24));
 
 ALTER TABLE "application" ADD UNIQUE (name, component_name);
 

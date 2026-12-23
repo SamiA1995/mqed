@@ -1,13 +1,9 @@
-1. Add Miami links for host, queue manager and object.
-2. Add all other objects types such as listener, namelist, etc.
-3. Add application search
+1. Search auto prompt and LIKE
+2. Correcting object mapping
+3. Cluster queue information and columns, in or out of cluster
 
-4. Search sanity, such as cleaning spaces, etc.
-5. Correcting object mapping
+4. Install and connect postgres
+5. Install and run java application
+6. Load all MQED data to database
 
-6. Deploy frontend to server
-7. Install and connect postgres
-8. Install and run java application
-9. Load all MQED data to database
-
-10. Bundle in MQ stats
+7. Bundle in MQ stats
