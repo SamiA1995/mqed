@@ -27,11 +27,6 @@ public class ReadMQSC {
 		    }
 		    String[] unfiltered_new_objects = new_objects_string.split("\n"); // Get new objects from dmpcfg file read
 		    String[] new_objects = UnfilteredObjectDuplicateRemoval.filterNewObjects(unfiltered_new_objects); // Ensure no duplicates
-		    for(int j = 0; j < new_objects.length; j++) {
-		    	if(new_objects[j].contains("5,")) {
-		    		System.out.println(new_objects[j]);
-		    	}
-		    }
 		    
 		    compareNewCurrent(new_objects, current_objects, queue_managers, i);
 		}
@@ -59,6 +54,9 @@ public class ReadMQSC {
 				return "5," + splitted_line_2[1] + " " + splitted_line_2[3] + "\n";
 			} else if(splitted_lines[i].contains("QLOCAL")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
+				if(splitted_line_2[2].contains("CLUSTER")) {
+					return "6," + splitted_line_2[1] + " " + splitted_line_2[1].substring(0, 14) + "\n";
+				}
 				return "6," + splitted_line_2[1] + "\n";
 			} else if(splitted_lines[i].contains("QREMOTE")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");

@@ -2,7 +2,7 @@ queue
 id	
 name
 
-CREATE TABLE "object" (id int PRIMARY KEY, name varchar(48));
+CREATE TABLE "object" (id int PRIMARY KEY, name varchar(96));
 
 ALTER TABLE "object" ADD UNIQUE (name);
 
