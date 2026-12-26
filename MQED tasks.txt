@@ -1,6 +1,4 @@
-1. Search auto prompt and LIKE
-2. Correcting object mapping
-3. Cluster queue information and columns, in or out of cluster
+1. Correcting object mapping
 
 4. Install and connect postgres
 5. Install and run java application

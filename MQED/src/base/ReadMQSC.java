@@ -10,7 +10,9 @@ public class ReadMQSC {
 	public static void readMQSC() throws SQLException {
 		String[][] queue_managers = InitializeQueueManagers.initializeQueueManagers();
 		for(int i = 0; i < queue_managers.length; i++) {
-			File myObj = new File("C:\\Shared\\Career\\Software Engineering\\Projects\\mqed\\" + queue_managers[i][1] + ".mqsc");
+			//File myObj = new File("C:\\Shared\\Career\\Software Engineering\\Projects\\mqed\\" + queue_managers[i][1] + ".mqsc");
+			File myObj = new File("/home/px985766/mqsc/" + queue_managers[i][1] + ".mqsc");
+			System.out.println("Queue manager: " + queue_managers[i][1]);
 			String new_objects_string = "";
 			String[][] current_objects = selectSQL(queue_managers, i); // Get existing objects from db read
 		    try (Scanner myReader = new Scanner(myObj)) {
