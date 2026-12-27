@@ -53,7 +53,11 @@ public class ReadMQSC {
 				return "4," + splitted_line_2[1] + "\n";
 			} */else if(splitted_lines[i].contains("QALIAS")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
-				return "5," + splitted_line_2[1] + " " + splitted_line_2[3] + "\n";
+				if(splitted_line_2.length > 3){
+					return "5," + splitted_line_2[1] + " " + splitted_line_2[3] + "\n";
+				} else {
+					return "5," + splitted_line_2[1] + "\n";
+				}
 			} else if(splitted_lines[i].contains("QLOCAL")) {
 				String[] splitted_line_2 = splitted_lines[i].split("'");
 				if(splitted_line_2[2].contains("CLUSTER")) {
