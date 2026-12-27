@@ -8,7 +8,7 @@ public class PostgresqlConnector {
 		String url = "jdbc:postgresql://localhost:5432/mqed";
 		Properties props = new Properties();
 		props.setProperty("user", "postgres");
-		props.setProperty("password", "password");
+		props.setProperty("password", "pass1!");
 		Connection conn = DriverManager.getConnection(url, props);
 		ArrayList<String> result_list = new ArrayList();
 		Statement st = conn.createStatement();
@@ -30,7 +30,7 @@ public class PostgresqlConnector {
 		String url = "jdbc:postgresql://localhost:5432/mqed";
 		Properties props = new Properties();
 		props.setProperty("user", "postgres");
-		props.setProperty("password", "password");
+		props.setProperty("password", "pass1!");
 		Connection conn = DriverManager.getConnection(url, props);
 		ArrayList<String> result_list = new ArrayList();
 		Statement st = conn.createStatement();
@@ -53,7 +53,7 @@ public class PostgresqlConnector {
 		String url = "jdbc:postgresql://localhost:5432/mqed";
 		Properties props = new Properties();
 		props.setProperty("user", "postgres");
-		props.setProperty("password", "password");
+		props.setProperty("password", "pass1!");
 		Connection conn = DriverManager.getConnection(url, props);
 		
 		Statement st = conn.createStatement();
